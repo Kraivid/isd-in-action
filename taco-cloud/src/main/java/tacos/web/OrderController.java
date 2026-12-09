@@ -1,4 +1,5 @@
 package tacos.web;
+
 import jakarta.validation.Valid;
 
 import lombok.extern.slf4j.Slf4j;
@@ -23,7 +24,7 @@ import tacos.data.OrderRepository;
 @SessionAttributes("tacoOrder")
 public class OrderController {
 
-  private OrderRepository orderRepo;
+  private final OrderRepository orderRepo;
 
   public OrderController(OrderRepository orderRepo) {
     this.orderRepo = orderRepo;
@@ -51,22 +52,21 @@ public class OrderController {
     return "orderForm";
   }
 
-@PostMapping
-  public String processOrder(@Valid TacoOrder order, Errors errors,
+  @PostMapping
+  public String processOrder(
+      @Valid TacoOrder order, Errors errors,
       SessionStatus sessionStatus,
       @AuthenticationPrincipal User user) {
-      
+
     if (errors.hasErrors()) {
       return "orderForm";
     }
 
     order.setUser(user);
     orderRepo.save(order);
-
-    log.debug("Order submitted: {}", order);
+    log.debug("Order submitted with id {}", order.getId());
     sessionStatus.setComplete();
 
     return "redirect:/";
   }
-
 }

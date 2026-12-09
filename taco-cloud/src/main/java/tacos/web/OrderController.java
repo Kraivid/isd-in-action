@@ -1,10 +1,8 @@
 package tacos.web;
-
 import jakarta.validation.Valid;
 
 import lombok.extern.slf4j.Slf4j;
 
-import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.Errors;
@@ -25,7 +23,7 @@ import tacos.data.OrderRepository;
 @SessionAttributes("tacoOrder")
 public class OrderController {
 
-  private final OrderRepository orderRepo;
+  private OrderRepository orderRepo;
 
   public OrderController(OrderRepository orderRepo) {
     this.orderRepo = orderRepo;
@@ -35,7 +33,6 @@ public class OrderController {
   public String orderForm(
       @AuthenticationPrincipal User user,
       @ModelAttribute TacoOrder order) {
-
     if (order.getDeliveryName() == null) {
       order.setDeliveryName(user.getFullname());
     }
@@ -54,21 +51,22 @@ public class OrderController {
     return "orderForm";
   }
 
-  @PostMapping
-  public String processOrder(
-      @Valid @NonNull TacoOrder order, Errors errors,
+@PostMapping
+  public String processOrder(@Valid TacoOrder order, Errors errors,
       SessionStatus sessionStatus,
       @AuthenticationPrincipal User user) {
-
+      
     if (errors.hasErrors()) {
       return "orderForm";
     }
 
     order.setUser(user);
     orderRepo.save(order);
-    log.debug("Order submitted with id {}", order.getId());
+
+    log.debug("Order submitted: {}", order);
     sessionStatus.setComplete();
 
     return "redirect:/";
   }
+
 }

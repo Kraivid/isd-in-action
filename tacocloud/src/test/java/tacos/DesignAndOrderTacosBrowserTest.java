@@ -8,11 +8,8 @@ import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
-<<<<<<< HEAD:taco-cloud/src/test/java/tacos/DesignAndOrderTacosBrowserTest.java
 import org.junit.jupiter.api.BeforeEach;
-=======
 import org.junit.jupiter.api.Disabled;
->>>>>>> m3/tacocloud:tacocloud/src/test/java/tacos/DesignAndOrderTacosBrowserTest.java
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
